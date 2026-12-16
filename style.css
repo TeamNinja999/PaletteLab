@@ -1,0 +1,235 @@
+:root {
+  color-scheme: dark;
+  --bg: #0c0e11;
+  --panel: #15181c;
+  --code: #101216;
+  --control: #1e2228;
+  --hover: #2a3037;
+  --line: #2b3037;
+  --text: #f2f4f6;
+  --secondary: #d0d4db;
+  --muted: #9ca4b0;
+  --accent: #c5abff;
+  --tint: #c5abff;
+  --folder: #332749;
+  --paper: #362853;
+  --edge: #69528c;
+  --dots: #3b324b;
+}
+:root.light {
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --panel: #fff;
+  --code: #fcfcfd;
+  --control: #f1f3f5;
+  --hover: #e7ebee;
+  --line: #dce1e6;
+  --text: #171c22;
+  --secondary: #343c46;
+  --muted: #5f6976;
+  --tint: #663dae;
+  --folder: #f4efff;
+  --paper: #faf7ff;
+  --edge: #a792d4;
+  --dots: #ded6f4;
+}
+* {box-sizing: border-box}
+body {
+  margin: 0;
+  font: 14px/1.5 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+button, input, select {font: inherit; color: inherit}
+button, select, input[type=range] {cursor: pointer}
+button, select {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 15px;
+  background: var(--control);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-weight: 550;
+  transition: background .15s, color .15s;
+}
+button:hover, select:hover {background: var(--hover)}
+button:active {transform: translateY(1px)}
+button:disabled {opacity: .6; cursor: progress}
+:focus-visible {outline: 2px solid var(--tint); outline-offset: 3px}
+[hidden] {display: none !important}
+.primary {background: var(--accent); color: #1d1134; border-color: transparent; font-weight: 650}
+.primary:hover {background: #d7c4ff}
+.quiet {color: var(--secondary); background: transparent; border: 0}
+.square {width: 38px; padding: 0; flex: none}
+.icon {width: 18px; height: 18px; flex: none; vertical-align: middle}
+.wrap {width: min(1120px, 92%); margin: auto}
+header {border-bottom: 1px solid var(--line)}
+nav, .brand, .intro, .privacy, h2, label, .toolbar, .actions, form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+nav {height: 74px}
+.brand {margin-right: auto; font-size: 22px; font-weight: 710; letter-spacing: -.9px}
+#theme {border: 1px solid var(--line); border-radius: 50%}
+.source {display: flex; align-items: center; gap: 8px; color: var(--secondary); text-decoration: none; font-weight: 550; padding: 8px}
+.source:hover {color: var(--tint)}
+@media(max-width: 540px) {.source span {display: none}}
+@media(max-width: 360px) {#help {padding-inline: 3px !important}}
+.intro {margin: clamp(30px, 5vh, 64px) 0 30px; justify-content: space-between; align-items: flex-end}
+h1, h2, p {margin: 0}
+h1 {font-size: clamp(30px, 3.4vw, 44px); line-height: 1.18; letter-spacing: -.047em; font-weight: 680}
+h1 span, .privacy .icon, .toolbar h2 .icon {color: var(--tint)}
+.intro p {font-size: 16px; margin-top: 10px; color: var(--muted)}
+.privacy {gap: 7px; color: var(--muted); font-size: 13px; margin-bottom: 2px}
+.workspace {
+  display: grid;
+  grid-template-columns: 32% minmax(0, 1fr);
+  gap: 18px 24px;
+  margin-bottom: 44px;
+}
+h2 {font-size: 16px; letter-spacing: -.3px; font-weight: 620}
+.card, #drop {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+#drop {
+  min-height: 206px;
+  display: flex;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: radial-gradient(ellipse, var(--panel) 18%, transparent 95%),
+    radial-gradient(var(--dots) 1px, transparent 1.2px) center/14px 14px, var(--panel);
+  border: 1.5px dashed var(--edge);
+}
+#drop.drag {border-color: var(--tint); background: var(--folder)}
+dialog {color: var(--text); background: var(--panel); width: min(480px, 92%); border: 1px solid var(--line); border-radius: 18px; padding: 24px}
+dialog::backdrop {background: #0009}
+dialog h2 {font-size: 21px}
+form {justify-content: space-between}
+ol {padding-left: 20px}
+li {margin-bottom: 15px; color: var(--secondary)}
+li::marker {color: var(--tint)}
+dialog p {color: var(--muted)}
+.art {width: 99px; color: var(--tint)}
+#drop h2 {font-size: 18px; margin: 6px 0 1px}
+#drop p, #hint, .ends, small, #dimensions {color: var(--muted); font-size: 13px}
+#choose {margin-top: 14px}
+.settings {padding: 19px 22px}
+.settings h2 {margin-bottom: 15px; border-bottom: 1px solid var(--line); padding-bottom: 15px}
+.settings .icon {color: var(--muted)}
+#reset, #restore {margin-left: auto; font-size: 13px; height: 27px; padding: 0 6px; color: var(--tint)}
+label, .ends {display: flex; align-items: center; justify-content: space-between}
+label {color: var(--secondary); font-weight: 500; margin: 17px 0 8px}
+select {width: 100%; font-weight: 450; padding: 0 10px}
+#total {color: var(--tint); font-weight: 650}
+#count {display: block; width: 100%; margin: 0; accent-color: var(--accent)}
+.ends {margin-top: 4px; font-size: 12px}
+h3 {font-size: 14px; color: var(--secondary); font-weight: 500; margin: 17px 0 8px}
+.formats {display: flex; background: var(--code); border: 1px solid var(--line); border-radius: 9px; padding: 3px}
+.formats button {flex: 1; border: 0; height: 32px; padding: 0; background: none; color: var(--muted); font-size: 13px}
+.formats button:hover {color: var(--text)}
+.formats [aria-pressed=true] {color: var(--tint); background: var(--folder)}
+.preview {grid-area: 1 / 2 / 3 / 3; display: flex; flex-direction: column; min-width: 0}
+.toolbar, .actions, .bar {padding: 16px 21px}
+.toolbar .icon {color: var(--tint)}
+.toolbar h2 {display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden}
+#sample {border: 1px solid var(--line); border-radius: 20px; padding: 2px 9px; color: var(--muted); font-size: 12px}
+#dimensions {margin-left: auto; white-space: nowrap}
+#restore {white-space: nowrap}
+#stage {
+  flex: 1; position: relative; min-height: 240px; display: grid; place-items: center;
+  background: repeating-conic-gradient(var(--code) 0 25%, var(--panel) 0 50%) 0/22px 22px;
+}
+#picture {position: absolute; max-height: 100%; max-width: 100%; cursor: crosshair}
+@media(min-width: 841px) and (min-height: 841px) {
+  #stage:not(.custom) {min-height: clamp(240px, 25vw, 307px)}
+  .settings {display: flex; flex-direction: column; justify-content: space-between}
+}
+#tip {position: absolute; pointer-events: none; background: #121118eb; color: #fff; border: 1px solid #fff4; padding: 5px 10px; border-radius: 7px; font: 13px/1.5 Consolas, monospace; box-shadow: 0 2px 7px #0004; display: flex; align-items: center; gap: 6px}
+#tip::before {content: ""; width: 13px; height: 13px; background: var(--pixel); border: 1px solid #fff5; border-radius: 4px}
+.bar, .bar > span {display: flex; align-items: center; gap: 7px; justify-content: space-between}
+.bar > span, #hint {font-size: 12px; color: var(--muted)}
+.bar .icon {width: 16px}
+#swatches {display: grid; grid-template-columns: repeat(var(--n), minmax(0,1fr)); gap: 9px; padding: 0 21px 18px}
+.swatch {flex-direction: column; border: 0; padding: 0; height: auto; background: transparent; font: 13px/1.3 Consolas, monospace; color: var(--secondary)}
+.swatch:hover {background: transparent; color: var(--text)}
+.swatch span {display: grid; place-items: center; height: 79px; width: 100%; border-radius: 9px; box-shadow: inset 0 0 0 1px #80808029}
+.swatch .icon {background: #101015b8; color: white; width: 30px; height: 30px; padding: 7px; border-radius: 8px; opacity: 0; transition: opacity .15s}
+.swatch:hover .icon, .swatch:focus-visible .icon {opacity: 1}
+#swatches.long .swatch {font-size: 12px; white-space: pre-line}
+.actions {border-top: 1px solid var(--line)}
+#info {margin-right: auto; font-size: 12px}
+#toast:not(:empty) {position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); border-radius: 10px; padding: 12px 20px; background: var(--text); color: var(--bg); font-weight: 500; width: max-content; max-width: 90%; box-shadow: 0 4px 12px #0003}
+@media(max-height: 840px) and (min-width: 841px) {
+  nav {height: 60px}
+  .intro {margin: 18px 0}
+  h1 {font-size: 35px}
+  .intro p {margin-top: 4px}
+  #drop {min-height: 165px; padding: 10px}
+  .art {width: 70px}
+  #choose {margin-top: 8px}
+  .settings {padding-block: 14px}
+  .settings h2 {padding-bottom: 10px; margin-bottom: 10px}
+  label, h3 {margin: 11px 0 5px}
+  .workspace {margin-bottom: 16px}
+  .swatch span {height: 64px}
+  .toolbar, .actions, .bar {padding-block: 12px}
+}
+@media(max-width: 1050px) {
+  .workspace {gap: 16px; grid-template-columns: 300px minmax(0,1fr)}
+  .toolbar, .actions, .settings, .bar {padding-inline: 15px}
+  #swatches {gap: 6px; padding-inline: 15px}
+  .privacy {display: none}
+  .swatch {font-size: 11px}
+  .actions button {font-size: 13px; padding-inline: 9px}
+}
+@media(max-width: 840px) {
+  .wrap {max-width: 640px}
+  nav {height: 62px; gap: 2px}
+  .brand {font-size: 19px; gap: 7px}
+  .brand img {width: 29px; height: 29px}
+  #help {font-size: 13px; padding-inline: 9px}
+  .intro {display: block; margin: 20px 0}
+  .intro p {font-size: 14px; margin-top: 4px}
+  .privacy {display: flex; font-size: 12px; margin-top: 8px}
+  .workspace {display: flex; flex-direction: column}
+  #drop {min-height: 0; flex-direction: row; gap: 12px; padding: 13px}
+  #drop h2, #drop p {display: none}
+  .art {width: 70px}
+  #choose {margin: 0}
+  .preview {order: 1}
+  .settings {order: 2}
+  #stage {flex: none; min-height: 0; aspect-ratio: 2.4}
+  #stage.custom {aspect-ratio: 1.5}
+  .toolbar, .actions, .bar {padding: 12px; gap: 8px}
+  #dimensions, #sample, #restore {font-size: 11px}
+  .toolbar h2, .bar h2 {font-size: 14px}
+}
+@media(max-width: 1050px) {
+  #swatches.dense, #swatches.long {grid-template-columns: repeat(var(--cols), minmax(0,1fr))}
+  #swatches.dense span, #swatches.long span {height: 46px}
+}
+@media(max-width: 570px) {
+  .actions {display: grid; grid-template-columns: 1fr 1fr}
+  #info {grid-column: span 2}
+  #help .icon, .bar .icon {display: none}
+  #hint {font-size: 11px; text-align: right}
+  .toolbar {gap: 5px}
+  #swatches {grid-template-columns: repeat(var(--cols), minmax(0,1fr)); padding: 0 12px 12px; gap: 10px 7px}
+  .swatch {font-size: 12px; gap: 5px}
+  .swatch span {height: 48px}
+}
+@media(max-width: 370px) {
+  .toolbar .icon, .actions .icon {display: none}
+  .brand {font-size: 16px}
+  .source {padding: 5px}
+  #swatches.long .swatch {font-size: 10px}
+}

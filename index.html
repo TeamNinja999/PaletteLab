@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PaletteLab — Color palette generator</title>
+  <meta name="description" content="Extract a color palette from any photo in your browser. Copy HEX, RGB and HSL values or export CSS variables.">
+  <meta property="og:image" content="https://teamninja999.github.io/PaletteLab/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="sample.js"></script>
+  <script defer src="palette.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Tools">
+      <div class="brand"><img src="logo.svg" width="34" height="34" alt="">PaletteLab</div>
+      <a class="source" href="https://github.com/TeamNinja999/PaletteLab" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub"><i data-icon="code"></i><span>Source</span></a>
+      <button id="help" class="quiet"><i data-icon="book"></i>How it works</button>
+      <button id="theme" class="square quiet" aria-label="Switch to light mode"><i data-icon="sun"></i></button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div>
+        <h1>Color palette generator<span>.</span></h1>
+        <p>Pick colors from an image and turn them into a ready-to-use palette.</p>
+      </div>
+      <span class="privacy"><i data-icon="shield"></i> Images stay on your device</span>
+    </div>
+    <div class="workspace">
+      <section id="drop" aria-label="Choose a file">
+        <svg class="art" viewBox="0 0 112 60" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <g transform="rotate(-11 56 30)"><rect x="24" y="7" width="56" height="39" rx="6" fill="currentColor" fill-opacity=".24"/></g>
+          <g transform="rotate(7 59 34)">
+            <rect x="32" y="13" width="56" height="39" rx="6" fill="var(--paper)"/>
+            <circle cx="48" cy="25" r="4" fill="currentColor"/>
+            <path d="m33 44 14-10 10 6 13-15 18 17v4q0 6-6 6H38q-5 0-5-8Z" fill="currentColor" fill-opacity=".38"/>
+          </g>
+          <path d="M7 26h9m-4.5-4.5v9M90 7h8m-4-4v8M96 41h6m-3-3v6"/>
+        </svg>
+        <h2>Drop an image here</h2>
+        <p>JPEG, PNG or WebP</p>
+        <input id="picker" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <button id="choose" class="primary"><i data-icon="open"></i>Choose image</button>
+      </section>
+      <section class="card settings" aria-labelledby="settings">
+        <h2 id="settings"><i data-icon="sliders"></i>Palette settings<button id="reset" class="quiet">Reset</button></h2>
+        <label for="count">Number of colors <output id="total" for="count">6</output></label>
+        <input type="range" min="3" max="8" value="6" id="count">
+        <div class="ends"><span>3</span><span>8</span></div>
+        <label for="mode">Palette type</label>
+        <select id="mode">
+          <option value="image">Extract from image</option>
+          <option value="analogous">Analogous</option>
+          <option value="complementary">Complementary</option>
+        </select>
+        <h3 id="formatLabel">Color format</h3>
+        <div class="formats" role="group" aria-labelledby="formatLabel">
+          <button aria-pressed="true">HEX</button>
+          <button aria-pressed="false">RGB</button>
+          <button aria-pressed="false">HSL</button>
+        </div>
+      </section>
+      <section class="card preview" aria-label="Image and palette">
+        <div class="toolbar">
+          <i data-icon="image"></i><h2 id="name">riviera.png</h2>
+          <span id="sample">Sample</span>
+          <button id="restore" class="quiet" hidden>Use sample</button>
+          <span id="dimensions"></span>
+        </div>
+        <div id="stage">
+          <canvas id="picture" width="1440" height="600" aria-label="Select a pixel to copy its color"></canvas>
+          <span id="tip" hidden></span>
+        </div>
+        <div class="bar">
+          <h2 id="paletteTitle">Extracted palette</h2>
+          <span><i data-icon="pipette"></i><span id="hint">Click image to pick a color</span></span>
+        </div>
+        <div id="swatches" aria-label="Copy individual colors"></div>
+        <div class="actions">
+          <small id="info" aria-live="polite">Click a swatch to copy</small>
+          <button id="download"><i data-icon="download"></i>Export CSS</button>
+          <button id="copy" class="primary"><i data-icon="copy"></i>Copy palette</button>
+        </div>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to extract a palette.</noscript>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog"><h2 id="guideTitle">How it works</h2><button class="quiet square" aria-label="Close"><i data-icon="x"></i></button></form>
+    <ol>
+      <li><strong>Choose a picture.</strong> Drop a JPEG, PNG or WebP file, paste a screenshot, or try the sample. All processing happens in your browser.</li>
+      <li><strong>Extract colors.</strong> Similar pixels are grouped together and sorted from dark to light. A simple image may have fewer distinct colors than requested. Transparent pixels are skipped.</li>
+      <li><strong>Explore harmonies.</strong> Analogous colors use neighboring hues. Complementary colors use opposite hues. Click the image to choose a new base for either mode.</li>
+      <li><strong>Take your palette.</strong> Click a swatch to copy its value, copy all colors as a list, or download a CSS file with variables in the selected format.</li>
+    </ol>
+    <p>The app accepts one image at a time, up to 40 MB and 32 megapixels. Animated images use the first frame.</p>
+  </dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
